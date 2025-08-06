@@ -8,7 +8,7 @@ const pkg_dir = __dirname
 test('find packages', async () => {
     const packages = await findPackages(pkg_dir)
 
-    expect(Object.keys(packages).length).toBe(9)
+    expect(Object.keys(packages).length).toBe(10)
 
     const pkg_all = packages['pkg-all']
     const pkg_sys = packages['pkg-sys']
@@ -18,7 +18,7 @@ test('find packages', async () => {
 
     expect(pkg_all.path).toBe(pkg_dir)
     expect(pkg_all.version).toBe('0.1.0')
-    expect(Object.keys(pkg_all.dependencies).length).toBe(5)
+    expect(Object.keys(pkg_all.dependencies).length).toBe(6)
 
     expect(pkg_sys.path).toBe(join(pkg_dir, 'pkg-sys'))
     expect(pkg_sys.version).toBe('0.1.0')
@@ -34,7 +34,7 @@ test('find packages', async () => {
 
     expect(subcrate_e.path).toBe(join(pkg_dir, 'workspace/subcrate_e'))
     expect(subcrate_e.version).toBe('0.1.0')
-    expect(Object.keys(subcrate_e.dependencies).length).toBe(2)
+    expect(Object.keys(subcrate_e.dependencies).length).toBe(3)
 })
 
 test('check packages', async () => {
@@ -53,8 +53,9 @@ test('sort packages', async () => {
         'pkg-bin',
         'subcrate-d',
         'subcrate-f',
-        'subcrate-e',
+        'subcrate-g',
         'pkg-dev',
+        'subcrate-e',
         'pkg-all'
     ])
 })
