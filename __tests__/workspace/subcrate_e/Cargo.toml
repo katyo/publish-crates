@@ -5,5 +5,9 @@ version = "0.1.0"
 [dependencies.subcrate-d]
 workspace = true
 
+[dependencies.subcrate-g]
+path = "../subcrate_g"
+package = "thee"
+
 [dev-dependencies.subcrate-f]
 path = "../subcrate_f"

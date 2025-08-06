@@ -1,4 +1,5 @@
 pub use fuel_dummy_test_subcrate_d::TEST_VALUE as OTHER_TEST_VALUE;
+pub use thee::TEST_VALUE as ANOTHER_TEST_VALUE;
 
 #[cfg(test)]
 mod tests {
