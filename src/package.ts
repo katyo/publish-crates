@@ -12,6 +12,7 @@ interface RawDependencies {
     kind: RawDependencyKind
     req: string
     path?: string
+    rename?: string
 }
 
 interface Metadata {
@@ -41,6 +42,7 @@ export interface Dependency {
     kind: DependencyKind
     req: string
     path?: string
+    rename?: string
 }
 
 export interface Dependencies {
@@ -131,7 +133,8 @@ export async function findPackages(
                                   dirname(package_info.manifest_path),
                                   dependency.path
                               )
-                            : undefined
+                            : undefined,
+                    rename: dependency.rename,
                 }
             }
 
@@ -227,7 +230,7 @@ export async function checkPackages(
             }
             if (dependency.path) {
                 // internal dependency
-                const dependency_package = packages[dependency_name]
+                const dependency_package = dependency.rename ? packages[dependency.rename] : packages[dependency_name]
                 if (!dependency_package) {
                     errors.push({
                         name: package_name,
@@ -304,7 +307,7 @@ export function sortPackages(packages: Packages): string[] {
                 .filter(
                     ([dependency_name, dependency]) =>
                         !!dependency.path &&
-                        !sorted_names.includes(dependency_name) &&
+                        (!sorted_names.includes(dependency_name) && (!dependency.rename || !sorted_names.includes(dependency.rename))) &&
                         dependency.kind !== 'dev'
                 )
                 .map(([dependency_name]) => dependency_name)
